@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Marketplace Santa Cruz</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link {
+            color: var(--primary-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        
+        .btn-marketplace {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-marketplace:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Products */
+        .products-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        /* Filters */
+        .filters-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-group h6 {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .filter-checkbox, .filter-radio {
+            margin-bottom: 8px;
+        }
+        
+        .price-range {
+            padding: 10px 0;
+        }
+        
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .price-inputs input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Products Grid */
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-body {
+            padding: 20px;
+        }
+        
+        .product-price {
+            color: var(--success-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .product-location {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .badge-free {
+            background-color: var(--success-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-premium {
+            background-color: gold;
+            color: var(--dark-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Pagination */
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-link {
+            color: var(--secondary-color);
+            border: 1px solid #dee2e6;
+            margin: 0 5px;
+            border-radius: 5px;
+        }
+        
+        .page-link:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .page-item.active .page-link {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            border-radius: 30px;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+        }
+        
+        .search-btn {
+            border-radius: 30px;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            border: none;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Sort Options */
+        .sort-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .sort-select {
+            width: auto;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-hero {
+                padding: 40px 0;
+            }
+            
+            .sort-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .search-input {
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        /* Category Badges */
+        .category-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .category-badge {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-badge:hover,
+        .category-badge.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Quick View */
+        .quick-view-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+        }
+        
+        .product-image-container {
+            position: relative;
+        }
+        
+        .product-actions {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .product-action-btn {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .product-card:hover .product-action-btn {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store me-2"></i>Market<span>SantaCruz</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categorías</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="products-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1 class="mb-3">Encuentra lo que Buscas en Santa Cruz</h1>
+                    <p class="lead">Explora miles de productos publicados por vendedores locales</p>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-8 mx-auto">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <input type="text" class="form-control search-input" id="searchInput" placeholder="¿Qué estás buscando? Ejemplo: muebles, celulares, autos...">
+                            <button class="btn search-btn" type="button" id="searchBtn">
+                                <i class="fas fa-search me-2"></i>Buscar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="category-badges">
+                        <span class="category-badge active" data-category="all">Todos</span>
+                        <span class="category-badge" data-category="electronics">Electrónica</span>
+                        <span class="category-badge" data-category="home">Hogar</span>
+                        <span class="category-badge" data-category="vehicles">Vehículos</span>
+                        <span class="category-badge" data-category="clothing">Ropa</span>
+                        <span class="category-badge" data-category="services">Servicios</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="filters-section">
+                    <h5 class="mb-4">Filtros</h5>
+                    
+                    <!-- Categorías -->
+                    <div class="filter-group">
+                        <h6>Categoría</h6>
+                        <div class="filter-checkbox">
+                            <input type="checkbox" class="form-check-input" id="cat-electronics" checked>
+                            <label class="form-check-label" for="cat-electronics">Electrónica</label>
+                        </div>
+                        <div class="filter-checkbox">
+                            <input type="checkbox" class="form-check-input" id="cat-home" checked>
+                            <label class="form-check-label" for="cat-home">Hogar</label>
+                        </div>
+                        <div class="filter-checkbox">
+                            <input type="checkbox" class="form-check-input" id="cat-vehicles">
+                            <label class="form-check-label" for="cat-vehicles">Vehículos</label>
+                        </div>
+                        <div class="filter-checkbox">
+                            <input type="checkbox" class="form-check-input" id="cat-clothing">
+                            <label class="form-check-label" for="cat-clothing">Ropa</label>
+                        </div>
+                        <div class="filter-checkbox">
+                            <input type="checkbox" class="form-check-input" id="cat-services">
+                            <label class="form-check-label" for="cat-services">Servicios</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Estado -->
+                    <div class="filter-group">
+                        <h6>Estado</h6>
+                        <div class="filter-radio">
+                            <input type="radio" class="form-check-input" name="status" id="status-all" checked>
+                            <label class="form-check-label" for="status-all">Todos</label>
+                        </div>
+                        <div class="filter-radio">
+                            <input type="radio" class="form-check-input" name="status" id="status-free">
+                            <label class="form-check-label" for="status-free">Gratis</label>
+                        </div>
+                        <div class="filter-radio">
+                            <input type="radio" class="form-check-input" name="status" id="status-premium">
+                            <label class="form-check-label" for="status-premium">Premium</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Precio -->
+                    <div class="filter-group">
+                        <h6>Precio (Bs.)</h6>
+                        <input type="range" class="form-range" min="0" max="10000" step="100" id="priceRange">
+                        <div class="price-inputs">
+                            <input type="number" id="minPrice" placeholder="Mín" min="0" max="10000" value="0">
+                            <input type="number" id="maxPrice" placeholder="Máx" min="0" max="10000" value="10000">
+                        </div>
+                    </div>
+                    
+                    <!-- Ubicación -->
+                    <div class="filter-group">
+                        <h6>Zona en Santa Cruz</h6>
+                        <select class="form-select" id="locationFilter">
+                            <option value="all">Todas las zonas</option>
+                            <option value="centro">Centro</option>
+                            <option value="equipetrol">Equipetrol</option>
+                            <option value="barrio-norte">Barrio Norte</option>
+                            <option value="plan-3000">Plan 3000</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Botones -->
+                    <button class="btn btn-marketplace w-100 mb-2" onclick="applyFilters()">
+                        <i class="fas fa-filter me-2"></i>Aplicar Filtros
+                    </button>
+                    <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i>Limpiar Filtros
+                    </button>
+                </div>
+                
+                <!-- Publicidad/Info -->
+                <div class="card mt-4">
+                    <div class="card-body text-center">
+                        <h6>¿Quieres vender?</h6>
+                        <p class="small">Publica gratis por 2 semanas</p>
+                        <a href="register.html" class="btn btn-marketplace btn-sm">
+                            <i class="fas fa-plus-circle me-2"></i>Publicar Producto
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                <div class="sort-options">
+                    <div>
+                        <span id="resultsCount">Mostrando 12 de 250 productos</span>
+                    </div>
+                    <div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="newest">Más recientes</option>
+                            <option value="price-low">Precio: menor a mayor</option>
+                            <option value="price-high">Precio: mayor a menor</option>
+                            <option value="popular">Más populares</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="loading d-none">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando productos...</p>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state d-none">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>No se encontraron productos</h4>
+                    <p>Intenta con otros filtros o términos de búsqueda</p>
+                    <button class="btn btn-marketplace" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i>Ver todos los productos
+                    </button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="row" id="productsGrid">
+                    <!-- Los productos se cargarán aquí con JavaScript -->
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination" id="pagination">
+                        <!-- La paginación se generará con JavaScript -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>MarketSantaCruz</h5>
+                    <p class="mt-3" style="opacity: 0.8;">El marketplace líder en Santa Cruz, Bolivia. Conectamos compradores y vendedores de forma segura y eficiente.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Enlaces</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Inicio</a>
+                        <a href="products.html">Productos</a>
+                        <a href="categories.html">Categorías</a>
+                        <a href="how-it-works.html">Cómo Funciona</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Ayuda</h5>
+                    <div class="footer-links">
+                        <a href="help.html">Centro de Ayuda</a>
+                        <a href="contact.html">Contacto</a>
+                        <a href="terms.html">Términos</a>
+                        <a href="privacy.html">Privacidad</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contacto</h5>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Santa Cruz, Bolivia</a>
+                        <a href="#"><i class="fas fa-phone me-2"></i>+591 700 123 456</a>
+                        <a href="#"><i class="fas fa-envelope me-2"></i>info@marketsantacruz.bo</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MarketSantaCruz. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Datos de ejemplo
+        const productsData = [
+            {
+                id: 1,
+                title: "Smartphone Samsung Galaxy S21",
+                price: 1800,
+                location: "Equipetrol",
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 12,
+                isPremium: false,
+                views: 245
+            },
+            {
+                id: 2,
+                title: "Sofá Moderno 3 Plazas Beige",
+                price: 2500,
+                location: "Barrio Norte",
+                category: "home",
+                image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 5,
+                isPremium: true,
+                views: 189
+            },
+            {
+                id: 3,
+                title: "Bicicleta Montañera Trek",
+                price: 1200,
+                location: "Plan 3000",
+                category: "vehicles",
+                image: "https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 9,
+                isPremium: false,
+                views: 156
+            },
+            {
+                id: 4,
+                title: "Cámara Canon EOS Rebel T7",
+                price: 3500,
+                location: "Centro",
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 14,
+                isPremium: true,
+                views: 321
+            },
+            {
+                id: 5,
+                title: "Laptop HP Pavilion 15'",
+                price: 4200,
+                location: "Equipetrol",
+                category: "electronics",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 3,
+                isPremium: false,
+                views: 198
+            },
+            {
+                id: 6,
+                title: "Mesa de Centro Moderna",
+                price: 850,
+                location: "Barrio Norte",
+                category: "home",
+                image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                freeDays: 7,
+                isPremium: false,
+                views: 132
+            },
+            {
+                id: 7,
+                title: "Servicio de Plomería",
+                price: 150,
+                location: "Centro",
+                category: "services",
+                image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 10,
+                isPremium: true,
+                views: 89
+            },
+            {
+                id: 8,
+                title: "Jeans Levi's 501 Original",
+                price: 280,
+                location: "Equipetrol",
+                category: "clothing",
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                freeDays: 11,
+                isPremium: false,
+                views: 176
+            }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 8;
+        let filteredProducts = [...productsData];
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            setupEventListeners();
+            updateResultsCount();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Búsqueda
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            // Categorías
+            document.querySelectorAll('.category-badge').forEach(badge => {
+                badge.addEventListener('click', function() {
+                    document.querySelectorAll('.category-badge').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterByCategory(this.dataset.category);
+                });
+            });
+
+            // Ordenar
+            document.getElementById('sortSelect').addEventListener('change', sortProducts);
+
+            // Rango de precio
+            document.getElementById('priceRange').addEventListener('input', function() {
+                document.getElementById('maxPrice').value = this.value;
+            });
+
+            document.getElementById('minPrice').addEventListener('input', updatePriceRange);
+            document.getElementById('maxPrice').addEventListener('input', updatePriceRange);
+        }
+
+        // Actualizar rango de precio
+        function updatePriceRange() {
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            document.getElementById('priceRange').value = maxPrice;
+        }
+
+        // Filtrar por categoría
+        function filterByCategory(category) {
+            if (category === 'all') {
+                filteredProducts = [...productsData];
+            } else {
+                filteredProducts = productsData.filter(product => product.category === category);
+            }
+            currentPage = 1;
+            renderProducts();
+            updateResultsCount();
+        }
+
+        // Buscar productos
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filteredProducts = productsData.filter(product => 
+                    product.title.toLowerCase().includes(searchTerm) ||
+                    product.location.toLowerCase().includes(searchTerm)
+                );
+                currentPage = 1;
+                renderProducts();
+                updateResultsCount();
+            }
+        }
+
+        // Ordenar productos
+        function sortProducts() {
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            switch(sortBy) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'popular':
+                    filteredProducts.sort((a, b) => b.views - a.views);
+                    break;
+                default: // newest
+                    filteredProducts.sort((a, b) => b.id - a.id);
+            }
+            
+            renderProducts();
+        }
+
+        // Aplicar filtros
+        function applyFilters() {
+            const selectedCategories = [];
+            if (document.getElementById('cat-electronics').checked) selectedCategories.push('electronics');
+            if (document.getElementById('cat-home').checked) selectedCategories.push('home');
+            if (document.getElementById('cat-vehicles').checked) selectedCategories.push('vehicles');
+            if (document.getElementById('cat-clothing').checked) selectedCategories.push('clothing');
+            if (document.getElementById('cat-services').checked) selectedCategories.push('services');
+
+            const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseInt(document.getElementById('maxPrice').value) || 10000;
+            const location = document.getElementById('locationFilter').value;
+            const status = document.querySelector('input[name="status"]:checked').value;
+
+            filteredProducts = productsData.filter(product => {
+                // Filtrar por categoría
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+                    return false;
+                }
+
+                // Filtrar por precio
+                if (product.price < minPrice || product.price > maxPrice) {
+                    return false;
+                }
+
+                // Filtrar por ubicación
+                if (location !== 'all' && product.location.toLowerCase() !== location) {
+                    return false;
+                }
+
+                // Filtrar por estado
+                if (status === 'free' && product.isPremium) {
+                    return false;
+                }
+                if (status === 'premium' && !product.isPremium) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            currentPage = 1;
+            renderProducts();
+            updateResultsCount();
+        }
+
+        // Resetear filtros
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.category-badge').forEach(b => b.classList.remove('active'));
+            document.querySelector('.category-badge[data-category="all"]').classList.add('active');
+            
+            document.getElementById('cat-electronics').checked = true;
+            document.getElementById('cat-home').checked = true;
+            document.getElementById('cat-vehicles').checked = false;
+            document.getElementById('cat-clothing').checked = false;
+            document.getElementById('cat-services').checked = false;
+            
+            document.getElementById('status-all').checked = true;
+            document.getElementById('minPrice').value = 0;
+            document.getElementById('maxPrice').value = 10000;
+            document.getElementById('priceRange').value = 10000;
+            document.getElementById('locationFilter').value = 'all';
+            document.getElementById('sortSelect').value = 'newest';
+
+            filteredProducts = [...productsData];
+            currentPage = 1;
+            renderProducts();
+            updateResultsCount();
+        }
+
+        // Renderizar productos
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Mostrar loading
+            loadingState.classList.remove('d-none');
+            productsGrid.innerHTML = '';
+            
+            // Simular carga
+            setTimeout(() => {
+                loadingState.classList.add('d-none');
+                
+                if (filteredProducts.length === 0) {
+                    emptyState.classList.remove('d-none');
+                    return;
+                }
+                
+                emptyState.classList.add('d-none');
+                
+                // Calcular índices para paginación
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+                
+                // Generar HTML de productos
+                let productsHTML = '';
+                
+                paginatedProducts.forEach(product => {
+                    productsHTML += `
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="product-card">
+                                <div class="product-image-container">
+                                    <img src="${product.image}" class="product-img" alt="${product.title}">
+                                    ${product.isPremium ? 
+                                        '<span class="badge-premium"><i class="fas fa-crown me-1"></i>Premium</span>' : 
+                                        `<span class="badge-free"><i class="fas fa-bolt me-1"></i>Gratis ${product.freeDays} días</span>`
+                                    }
+                                    <button class="quick-view-btn" onclick="quickView(${product.id})">
+                                        <i class="fas fa-eye me-1"></i>Vista rápida
+                                    </button>
+                                    <div class="product-actions">
+                                        <button class="product-action-btn" title="Agregar a favoritos">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="product-action-btn" title="Compartir">
+                                            <i class="fas fa-share-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="product-body">
+                                    <h6 class="mb-2" style="height: 40px; overflow: hidden;">${product.title}</h6>
+                                    <p class="product-price mb-2">${product.price.toLocaleString()} Bs.</p>
+                                    <p class="product-location mb-3">
+                                        <i class="fas fa-map-marker-alt me-1"></i>${product.location}
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-eye me-1"></i>${product.views} vistas
+                                        </small>
+                                        <a href="product-details.html?id=${product.id}" class="btn btn-marketplace btn-sm">
+                                            Ver Detalles
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                productsGrid.innerHTML = productsHTML;
+                renderPagination();
+                
+            }, 500);
+        }
+
+        // Renderizar paginación
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Botón anterior
+            paginationHTML += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Anterior</a>
+                </li>
+            `;
+            
+            // Números de página
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    paginationHTML += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                        </li>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                }
+            }
+            
+            // Botón siguiente
+            paginationHTML += `
+                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Siguiente</a>
+                </li>
+            `;
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        // Cambiar página
+        function changePage(page) {
+            currentPage = page;
+            renderProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Actualizar contador de resultados
+        function updateResultsCount() {
+            const total = filteredProducts.length;
+            const start = Math.min((currentPage - 1) * itemsPerPage + 1, total);
+            const end = Math.min(currentPage * itemsPerPage, total);
+            
+            document.getElementById('resultsCount').textContent = 
+                `Mostrando ${start}-${end} de ${total} productos`;
+        }
+
+        // Vista rápida
+        function quickView(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (product) {
+                // En una implementación real, aquí mostrarías un modal con más detalles
+                alert(`Vista rápida: ${product.title}\nPrecio: ${product.price} Bs.\nUbicación: ${product.location}`);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Marketplace Santa Cruz</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link {
+            color: var(--primary-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        
+        .btn-marketplace {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-marketplace:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .categories-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .categories-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .categories-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            margin-bottom: 30px;
+            height: 100%;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .category-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 4px solid;
+        }
+        
+        .category-body {
+            padding: 25px;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .category-count {
+            display: inline-block;
+            background-color: #f8f9fa;
+            color: #6c757d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .category-description {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .category-link {
+            color: var(--secondary-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .category-link i {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover .category-link {
+            color: var(--primary-color);
+        }
+        
+        .category-card:hover .category-link i {
+            transform: translateX(5px);
+        }
+        
+        /* Subcategories */
+        .subcategories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .subcategory-tag {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover .subcategory-tag {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            margin-top: 60px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-body {
+            padding: 20px;
+        }
+        
+        .product-price {
+            color: var(--success-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Category Colors */
+        .electronics { border-color: #3498db; }
+        .electronics .category-icon { background-color: #3498db; }
+        
+        .home { border-color: #e74c3c; }
+        .home .category-icon { background-color: #e74c3c; }
+        
+        .vehicles { border-color: #f39c12; }
+        .vehicles .category-icon { background-color: #f39c12; }
+        
+        .clothing { border-color: #9b59b6; }
+        .clothing .category-icon { background-color: #9b59b6; }
+        
+        .services { border-color: #1abc9c; }
+        .services .category-icon { background-color: #1abc9c; }
+        
+        .sports { border-color: #e67e22; }
+        .sports .category-icon { background-color: #e67e22; }
+        
+        .babies { border-color: #e84393; }
+        .babies .category-icon { background-color: #e84393; }
+        
+        .jobs { border-color: #2ecc71; }
+        .jobs .category-icon { background-color: #2ecc71; }
+        
+        /* Stats */
+        .stats-section {
+            text-align: center;
+            padding: 40px 0;
+            background-color: white;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        
+        /* Search in Category */
+        .category-search {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .category-search-input {
+            border-radius: 30px;
+            padding: 15px 25px;
+            border: 2px solid #e9ecef;
+            font-size: 1.1rem;
+        }
+        
+        .category-search-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Popular Categories */
+        .popular-categories {
+            padding: 40px 0;
+        }
+        
+        .popular-category {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .popular-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .popular-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-right: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .categories-hero {
+                padding: 50px 0;
+            }
+            
+            .categories-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .category-card {
+                margin-bottom: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* How to Sell */
+        .how-to-sell {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sell-step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .sell-step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 15px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb-nav {
+            background-color: #f8f9fa;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store me-2"></i>Market<span>SantaCruz</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="categories.html">Categorías</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="how-it-works.html">Cómo Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html"><i class="fas fa-user"></i></a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="publish.html" class="btn btn-marketplace">
+                            <i class="fas fa-plus-circle me-2"></i>Publicar
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-nav">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active">Categorías</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="categories-hero">
+        <div class="container">
+            <h1>Explora Todas las Categorías</h1>
+            <p>Encuentra lo que buscas entre miles de productos en Santa Cruz. Cada categoría tiene ofertas únicas para ti.</p>
+            
+            <div class="category-search">
+                <div class="input-group">
+                    <input type="text" class="form-control category-search-input" id="categorySearch" 
+                           placeholder="Buscar dentro de categorías...">
+                    <button class="btn btn-marketplace" type="button" id="searchBtn">
+                        <i class="fas fa-search me-2"></i>Buscar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-section animate-fade-in-up">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-number" id="totalProducts">2,500+</div>
+                    <div class="stat-label">Productos Activos</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-number" id="totalCategories">25+</div>
+                    <div class="stat-label">Categorías</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-number" id="totalSellers">800+</div>
+                    <div class="stat-label">Vendedores</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-number">14 días</div>
+                    <div class="stat-label">Publicación Gratuita</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Categories -->
+        <h2 class="section-title">Categorías Principales</h2>
+        
+        <div class="row">
+            <!-- Electrónica -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=electronics" class="category-card electronics animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Electrónica">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="category-title">Electrónica</h3>
+                        <span class="category-count">850+ productos</span>
+                        <p class="category-description">
+                            Celulares, computadoras, tablets, cámaras, audio, videojuegos y accesorios tecnológicos.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Celulares</span>
+                            <span class="subcategory-tag">Computadoras</span>
+                            <span class="subcategory-tag">Audio</span>
+                            <span class="subcategory-tag">Consolas</span>
+                        </div>
+                        <div class="category-link">
+                            Ver productos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Hogar y Muebles -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=home" class="category-card home animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Hogar y Muebles">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="category-title">Hogar y Muebles</h3>
+                        <span class="category-count">620+ productos</span>
+                        <p class="category-description">
+                            Muebles, electrodomésticos, decoración, jardín, cocina y artículos para el hogar.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Muebles</span>
+                            <span class="subcategory-tag">Electrodomésticos</span>
+                            <span class="subcategory-tag">Decoración</span>
+                            <span class="subcategory-tag">Jardín</span>
+                        </div>
+                        <div class="category-link">
+                            Ver productos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Vehículos -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=vehicles" class="category-card vehicles animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Vehículos">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="category-title">Vehículos</h3>
+                        <span class="category-count">450+ productos</span>
+                        <p class="category-description">
+                            Autos, motos, bicicletas, repuestos, accesorios y todo para tu vehículo.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Autos</span>
+                            <span class="subcategory-tag">Motos</span>
+                            <span class="subcategory-tag">Bicicletas</span>
+                            <span class="subcategory-tag">Repuestos</span>
+                        </div>
+                        <div class="category-link">
+                            Ver productos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Ropa y Accesorios -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=clothing" class="category-card clothing animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Ropa y Accesorios">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3 class="category-title">Ropa y Accesorios</h3>
+                        <span class="category-count">780+ productos</span>
+                        <p class="category-description">
+                            Ropa para hombres, mujeres y niños, calzado, accesorios, relojes y joyería.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Ropa Hombre</span>
+                            <span class="subcategory-tag">Ropa Mujer</span>
+                            <span class="subcategory-tag">Calzado</span>
+                            <span class="subcategory-tag">Accesorios</span>
+                        </div>
+                        <div class="category-link">
+                            Ver productos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Servicios -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=services" class="category-card services animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Servicios">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3 class="category-title">Servicios</h3>
+                        <span class="category-count">320+ servicios</span>
+                        <p class="category-description">
+                            Profesionales, técnicos, reparaciones, clases, eventos y servicios a domicilio.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Reparaciones</span>
+                            <span class="subcategory-tag">Clases</span>
+                            <span class="subcategory-tag">Eventos</span>
+                            <span class="subcategory-tag">Profesionales</span>
+                        </div>
+                        <div class="category-link">
+                            Ver servicios <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Deportes -->
+            <div class="col-lg-4 col-md-6">
+                <a href="products.html?category=sports" class="category-card sports animate-fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="category-image" alt="Deportes">
+                    <div class="category-body">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3 class="category-title">Deportes y Fitness</h3>
+                        <span class="category-count">290+ productos</span>
+                        <p class="category-description">
+                            Equipo deportivo, ropa deportiva, bicicletas, gimnasio, camping y actividades al aire libre.
+                        </p>
+                        <div class="subcategories">
+                            <span class="subcategory-tag">Fitness</span>
+                            <span class="subcategory-tag">Ciclismo</span>
+                            <span class="subcategory-tag">Camping</span>
+                            <span class="subcategory-tag">Ropa Deportiva</span>
+                        </div>
+                        <div class="category-link">
+                            Ver productos <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- More Categories -->
+        <h2 class="section-title mt-5">Más Categorías</h2>
+        
+        <div class="row popular-categories">
+            <div class="col-md-6">
+                <a href="products.html?category=babies" class="popular-category">
+                    <div class="popular-icon babies">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Bebés y Niños</h4>
+                        <p class="text-muted mb-0">220+ productos</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <a href="products.html?category=jobs" class="popular-category">
+                    <div class="popular-icon jobs">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Empleos y Negocios</h4>
+                        <p class="text-muted mb-0">180+ oportunidades</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <a href="products.html?category=books" class="popular-category">
+                    <div class="popular-icon" style="background-color: #34495e;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Libros y Educación</h4>
+                        <p class="text-muted mb-0">150+ productos</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <a href="products.html?category=pets" class="popular-category">
+                    <div class="popular-icon" style="background-color: #d35400;">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Mascotas</h4>
+                        <p class="text-muted mb-0">120+ productos</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <a href="products.html?category=art" class="popular-category">
+                    <div class="popular-icon" style="background-color: #8e44ad;">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Arte y Coleccionables</h4>
+                        <p class="text-muted mb-0">95+ productos</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <a href="products.html?category=realestate" class="popular-category">
+                    <div class="popular-icon" style="background-color: #16a085;">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Inmuebles</h4>
+                        <p class="text-muted mb-0">85+ propiedades</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- How to Sell -->
+        <div class="how-to-sell animate-fade-in-up">
+            <h3 class="text-center mb-4">¿Cómo vender en MarketSantaCruz?</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="sell-step">
+                        <div class="sell-step-number">1</div>
+                        <h5>Elige categoría</h5>
+                        <p class="text-muted">Selecciona la categoría que mejor describe tu producto</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="sell-step">
+                        <div class="sell-step-number">2</div>
+                        <h5>Publica gratis</h5>
+                        <p class="text-muted">Sube fotos, escribe descripción y publica por 14 días gratis</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="sell-step">
+                        <div class="sell-step-number">3</div>
+                        <h5>Gestiona ventas</h5>
+                        <p class="text-muted">Responde preguntas y organiza entregas de forma segura</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="publish.html" class="btn btn-marketplace btn-lg">
+                    <i class="fas fa-plus-circle me-2"></i>Publicar Producto Gratis
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados por Categoría</h2>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="product-img" alt="Smartphone">
+                        <div class="product-body">
+                            <h5>Smartphone Samsung S21</h5>
+                            <p class="product-price">1,800 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-tag me-1"></i>Electrónica</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="product-img" alt="Sofá">
+                        <div class="product-body">
+                            <h5>Sofá Moderno 3 Plazas</h5>
+                            <p class="product-price">2,500 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-tag me-1"></i>Hogar</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" 
+                             class="product-img" alt="Mesa">
+                        <div class="product-body">
+                            <h5>Mesa de Centro Moderna</h5>
+                            <p class="product-price">850 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-tag me-1"></i>Hogar</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="product-img" alt="Jeans">
+                        <div class="product-body">
+                            <h5>Jeans Levi's 501 Original</h5>
+                            <p class="product-price">280 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-tag me-1"></i>Ropa</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="products.html" class="btn btn-marketplace">
+                    <i class="fas fa-eye me-2"></i>Ver Todos los Productos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>MarketSantaCruz</h5>
+                    <p class="mt-3" style="opacity: 0.8;">El marketplace líder en Santa Cruz, Bolivia. Conectamos compradores y vendedores de forma segura y eficiente.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Categorías</h5>
+                    <div class="footer-links">
+                        <a href="products.html?category=electronics">Electrónica</a>
+                        <a href="products.html?category=home">Hogar</a>
+                        <a href="products.html?category=vehicles">Vehículos</a>
+                        <a href="products.html?category=clothing">Ropa</a>
+                        <a href="products.html?category=services">Servicios</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Para Vendedores</h5>
+                    <div class="footer-links">
+                        <a href="publish.html">Publicar Producto</a>
+                        <a href="how-it-works.html">Cómo Funciona</a>
+                        <a href="dashboard.html">Mi Dashboard</a>
+                        <a href="payments.html">Pagos y Tarifas</a>
+                        <a href="help.html">Centro de Ayuda</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contacto</h5>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Santa Cruz, Bolivia</a>
+                        <a href="#"><i class="fas fa-phone me-2"></i>+591 700 123 456</a>
+                        <a href="#"><i class="fas fa-envelope me-2"></i>info@marketsantacruz.bo</a>
+                        <a href="#"><i class="fas fa-clock me-2"></i>Lun - Vie: 9:00 - 18:00</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MarketSantaCruz. Todos los derechos reservados. | 
+                   <a href="terms.html" style="color: rgba(255, 255, 255, 0.8);">Términos</a> | 
+                   <a href="privacy.html" style="color: rgba(255, 255, 255, 0.8);">Privacidad</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Datos de categorías
+        const categoriesData = [
+            {
+                id: 'electronics',
+                name: 'Electrónica',
+                count: 850,
+                icon: 'fas fa-laptop',
+                color: '#3498db',
+                description: 'Celulares, computadoras, tablets, cámaras, audio, videojuegos y accesorios tecnológicos.',
+                subcategories: ['Celulares', 'Computadoras', 'Audio', 'Consolas', 'Tablets', 'Cámaras']
+            },
+            {
+                id: 'home',
+                name: 'Hogar y Muebles',
+                count: 620,
+                icon: 'fas fa-home',
+                color: '#e74c3c',
+                description: 'Muebles, electrodomésticos, decoración, jardín, cocina y artículos para el hogar.',
+                subcategories: ['Muebles', 'Electrodomésticos', 'Decoración', 'Jardín', 'Cocina', 'Iluminación']
+            },
+            {
+                id: 'vehicles',
+                name: 'Vehículos',
+                count: 450,
+                icon: 'fas fa-car',
+                color: '#f39c12',
+                description: 'Autos, motos, bicicletas, repuestos, accesorios y todo para tu vehículo.',
+                subcategories: ['Autos', 'Motos', 'Bicicletas', 'Repuestos', 'Accesorios', 'Llantas']
+            },
+            {
+                id: 'clothing',
+                name: 'Ropa y Accesorios',
+                count: 780,
+                icon: 'fas fa-tshirt',
+                color: '#9b59b6',
+                description: 'Ropa para hombres, mujeres y niños, calzado, accesorios, relojes y joyería.',
+                subcategories: ['Ropa Hombre', 'Ropa Mujer', 'Calzado', 'Accesorios', 'Relojes', 'Joyería']
+            },
+            {
+                id: 'services',
+                name: 'Servicios',
+                count: 320,
+                icon: 'fas fa-wrench',
+                color: '#1abc9c',
+                description: 'Profesionales, técnicos, reparaciones, clases, eventos y servicios a domicilio.',
+                subcategories: ['Reparaciones', 'Clases', 'Eventos', 'Profesionales', 'Transporte', 'Diseño']
+            },
+            {
+                id: 'sports',
+                name: 'Deportes y Fitness',
+                count: 290,
+                icon: 'fas fa-dumbbell',
+                color: '#e67e22',
+                description: 'Equipo deportivo, ropa deportiva, bicicletas, gimnasio, camping y actividades al aire libre.',
+                subcategories: ['Fitness', 'Ciclismo', 'Camping', 'Ropa Deportiva', 'Natación', 'Fútbol']
+            },
+            {
+                id: 'babies',
+                name: 'Bebés y Niños',
+                count: 220,
+                icon: 'fas fa-baby',
+                color: '#e84393',
+                description: 'Artículos para bebés, juguetes, ropa infantil, coches, seguridad y educación.',
+                subcategories: ['Juguetes', 'Ropa Infantil', 'Coches', 'Seguridad', 'Alimentación', 'Educación']
+            },
+            {
+                id: 'jobs',
+                name: 'Empleos y Negocios',
+                count: 180,
+                icon: 'fas fa-briefcase',
+                color: '#2ecc71',
+                description: 'Ofertas de empleo, equipos para negocios, servicios profesionales y oportunidades.',
+                subcategories: ['Empleos', 'Equipos', 'Servicios', 'Franquicias', 'Inversiones', 'Consultoría']
+            },
+            {
+                id: 'books',
+                name: 'Libros y Educación',
+                count: 150,
+                icon: 'fas fa-book',
+                color: '#34495e',
+                description: 'Libros, textos escolares, cursos, material educativo y recursos de aprendizaje.',
+                subcategories: ['Libros', 'Textos', 'Cursos', 'Material Educativo', 'Idiomas', 'Universidad']
+            },
+            {
+                id: 'pets',
+                name: 'Mascotas',
+                count: 120,
+                icon: 'fas fa-paw',
+                color: '#d35400',
+                description: 'Alimentos, accesorios, salud, adopción y todo para el cuidado de tus mascotas.',
+                subcategories: ['Alimentos', 'Accesorios', 'Salud', 'Adopción', 'Juguetes', 'Cuidado']
+            }
+        ];
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            animateStats();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Búsqueda en categorías
+            document.getElementById('searchBtn').addEventListener('click', searchInCategories);
+            document.getElementById('categorySearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchInCategories();
+            });
+
+            // Filtro por tecla
+            document.getElementById('categorySearch').addEventListener('input', function() {
+                filterCategories(this.value.toLowerCase());
+            });
+        }
+
+        // Buscar en categorías
+        function searchInCategories() {
+            const searchTerm = document.getElementById('categorySearch').value.trim();
+            if (searchTerm) {
+                // En un caso real, aquí redirigirías a la página de búsqueda
+                // Por ahora, filtramos las categorías visibles
+                filterCategories(searchTerm.toLowerCase());
+            }
+        }
+
+        // Filtrar categorías
+        function filterCategories(searchTerm) {
+            const categoryCards = document.querySelectorAll('.category-card, .popular-category');
+            
+            categoryCards.forEach(card => {
+                const title = card.querySelector('.category-title, h4').textContent.toLowerCase();
+                const description = card.querySelector('.category-description')?.textContent.toLowerCase() || '';
+                const subcategories = Array.from(card.querySelectorAll('.subcategory-tag'))
+                    .map(tag => tag.textContent.toLowerCase())
+                    .join(' ');
+                
+                const searchContent = title + ' ' + description + ' ' + subcategories;
+                
+                if (searchTerm === '' || searchContent.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Animación de estadísticas
+        function animateStats() {
+            const stats = {
+                totalProducts: 2500,
+                totalCategories: categoriesData.length,
+                totalSellers: 800
+            };
+
+            animateCounter('totalProducts', stats.totalProducts);
+            animateCounter('totalCategories', stats.totalCategories);
+            animateCounter('totalSellers', stats.totalSellers);
+        }
+
+        function animateCounter(elementId, target) {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        }
+
+        // Hover effects para tarjetas
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.category-icon i');
+                icon.style.transform = 'scale(1.2)';
+                icon.style.transition = 'transform 0.3s';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.category-icon i');
+                icon.style.transform = 'scale(1)';
+            });
+        });
+
+        // Mostrar detalles al hacer clic en subcategoría
+        document.querySelectorAll('.subcategory-tag').forEach(tag => {
+            tag.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const subcategory = this.textContent;
+                const categoryCard = this.closest('.category-card');
+                const categoryName = categoryCard.querySelector('.category-title').textContent;
+                
+                // En un caso real, aquí redirigirías a la página de productos filtrada
+                alert(`Buscando: ${subcategory} en ${categoryName}`);
+            });
+        });
+
+        // Scroll suave para categorías
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Actualizar vista cuando se cambia de categoría
+        window.addEventListener('popstate', function() {
+            // Recargar contenido dinámico si es necesario
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            
+            if (category) {
+                highlightCategory(category);
+            }
+        });
+
+        function highlightCategory(categoryId) {
+            // Remover highlight anterior
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('highlighted');
+            });
+
+            // Aplicar highlight a la categoría seleccionada
+            const targetCard = document.querySelector(`.category-card[href*="${categoryId}"]`);
+            if (targetCard) {
+                targetCard.classList.add('highlighted');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Verificar si hay categoría en URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        if (category) {
+            setTimeout(() => highlightCategory(category), 500);
+        }
+
+        // Efecto de carga progresiva
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px 50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.category-card, .popular-category, .how-to-sell').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

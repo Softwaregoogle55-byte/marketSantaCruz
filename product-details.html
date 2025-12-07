@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphone Samsung Galaxy S21 - Marketplace Santa Cruz</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Lightbox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary-color);
+        }
+        
+        /* Product Container */
+        .product-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        /* Image Gallery */
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--secondary-color);
+        }
+        
+        /* Product Info */
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .product-meta {
+            margin-bottom: 25px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #6c757d;
+        }
+        
+        .meta-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-free {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-premium {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning-color);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            margin-top: 30px;
+        }
+        
+        .btn-action {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-contact {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-contact:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .btn-favorite {
+            background-color: white;
+            color: var(--accent-color);
+            border: 2px solid #e9ecef;
+        }
+        
+        .btn-favorite:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-color: var(--accent-color);
+        }
+        
+        /* Seller Info */
+        .seller-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .seller-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .seller-rating {
+            color: gold;
+            margin: 10px 0;
+        }
+        
+        /* Product Description */
+        .description-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        /* Similar Products */
+        .similar-products {
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Report Modal */
+        .report-option {
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .report-option:hover {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-container {
+                padding: 15px;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .product-price {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Share Buttons */
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .facebook {
+            background-color: #1877f2;
+        }
+        
+        .twitter {
+            background-color: #1da1f2;
+        }
+        
+        .whatsapp {
+            background-color: #25d366;
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            background-color: rgba(243, 156, 18, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .countdown-timer {
+            font-weight: 700;
+            color: var(--warning-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store me-2"></i>Market<span>SantaCruz</span>
+            </a>
+            
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html"><i class="fas fa-search"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html"><i class="fas fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="products.html">Productos</a></li>
+                <li class="breadcrumb-item"><a href="products.html?category=electronics">Electrónica</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Smartphone Samsung Galaxy S21</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <!-- Left Column - Images -->
+            <div class="col-lg-6">
+                <div class="product-container">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="main-image" alt="Smartphone Samsung Galaxy S21"
+                         data-lightbox="product-gallery" data-title="Smartphone Samsung Galaxy S21">
+                    
+                    <div class="thumbnail-gallery">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             class="thumbnail active" 
+                             onclick="changeImage(this.src, this)"
+                             alt="Vista frontal">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             class="thumbnail" 
+                             onclick="changeImage(this.src, this)"
+                             alt="Vista trasera">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             class="thumbnail" 
+                             onclick="changeImage(this.src, this)"
+                             alt="Pantalla encendida">
+                        <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             class="thumbnail" 
+                             onclick="changeImage(this.src, this)"
+                             alt="Accesorios incluidos">
+                    </div>
+                    
+                    <div class="share-buttons">
+                        <span class="me-2">Compartir:</span>
+                        <a href="#" class="share-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="share-btn twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Info -->
+            <div class="col-lg-6">
+                <div class="product-container">
+                    <h1 class="product-title">Smartphone Samsung Galaxy S21 5G</h1>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="status-badge status-free me-3">
+                            <i class="fas fa-bolt me-1"></i>Gratis por 12 días más
+                        </span>
+                        <span class="badge bg-warning">
+                            <i class="fas fa-star me-1"></i>Destacado
+                        </span>
+                    </div>
+                    
+                    <div class="countdown">
+                        <p class="mb-1"><i class="fas fa-clock me-2"></i>Tiempo restante de publicación gratuita:</p>
+                        <div class="countdown-timer" id="countdownTimer">12 días, 5 horas, 30 minutos</div>
+                    </div>
+                    
+                    <div class="product-price">1,800 Bs.</div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Equipetrol, Santa Cruz, Bolivia</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-eye"></i>
+                            <span>245 personas han visto este producto</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Publicado el 15 de Octubre, 2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Categoría: Electrónica > Celulares</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-box"></i>
+                            <span>Estado: Como nuevo (Poco uso)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-action btn-contact" onclick="contactSeller()">
+                            <i class="fas fa-phone-alt me-2"></i>Contactar al Vendedor
+                        </button>
+                        <button class="btn-action btn-whatsapp" onclick="contactWhatsApp()">
+                            <i class="fab fa-whatsapp me-2"></i>Contactar por WhatsApp
+                        </button>
+                        <button class="btn-action btn-favorite" onclick="toggleFavorite()">
+                            <i class="far fa-heart me-2" id="favoriteIcon"></i>
+                            <span id="favoriteText">Agregar a Favoritos</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Seller Info -->
+                    <div class="seller-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="seller-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="mb-1">Juan Pérez</h5>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="ms-2">4.5 (24 reseñas)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="seller-info">
+                            <p class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Vendedor verificado</p>
+                            <p class="mb-2"><i class="fas fa-user-check me-2"></i>Miembro desde: Enero 2022</p>
+                            <p class="mb-0"><i class="fas fa-store me-2"></i>8 productos publicados</p>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100 mt-3" onclick="viewSellerProfile()">
+                            <i class="fas fa-user-circle me-2"></i>Ver perfil del vendedor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Description & Details -->
+        <div class="product-container description-section">
+            <h4 class="mb-4">Descripción del Producto</h4>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>Smartphone Samsung Galaxy S21 5G en excelente estado. Compré este equipo hace 6 meses y lo he cuidado como nuevo. Incluye todos los accesorios originales.</p>
+                    
+                    <h5 class="mt-4">Características:</h5>
+                    <ul>
+                        <li>Pantalla Dynamic AMOLED 2X de 6.2"</li>
+                        <li>Procesador Exynos 2100</li>
+                        <li>8GB RAM + 128GB almacenamiento</li>
+                        <li>Cámara triple: 12MP + 64MP + 12MP</li>
+                        <li>Batería de 4000mAh</li>
+                        <li>Carga rápida 25W</li>
+                        <li>Resistente al agua IP68</li>
+                    </ul>
+                    
+                    <h5 class="mt-4">¿Por qué lo vendo?</h5>
+                    <p>Estoy vendiendo este equipo porque me regalaron el modelo más reciente. Funciona perfectamente, sin detalles estéticos ni funcionales.</p>
+                    
+                    <h5 class="mt-4">Condiciones de venta:</h5>
+                    <ul>
+                        <li>Precio fijo: 1,800 Bs.</li>
+                        <li>Se acepta efectivo o transferencia bancaria</li>
+                        <li>Entrega en persona en Santa Cruz</li>
+                        <li>Se puede probar el equipo antes de comprar</li>
+                        <li>Incluye todos los accesorios originales</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Información de Seguridad</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="fas fa-shield-alt text-success me-2"></i>
+                                    <strong>Consejos de seguridad:</strong>
+                                    <p class="small mt-1">• Encuentra en lugar público<br>• Verifica el producto antes de pagar<br>• No hagas pagos por adelantado</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-flag text-warning me-2"></i>
+                                    <strong>¿Ves algo sospechoso?</strong>
+                                    <button class="btn btn-sm btn-outline-danger w-100 mt-1" data-bs-toggle="modal" data-bs-target="#reportModal">
+                                        Reportar este anuncio
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Similar Products -->
+        <div class="similar-products">
+            <h4 class="mb-4">Productos similares</h4>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="img-fluid" alt="iPhone 12">
+                        <div class="p-3">
+                            <h6>iPhone 12 128GB</h6>
+                            <p class="text-success mb-2 fw-bold">2,500 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-1"></i>Barrio Norte</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="img-fluid" alt="Samsung Galaxy S20">
+                        <div class="p-3">
+                            <h6>Samsung Galaxy S20 FE</h6>
+                            <p class="text-success mb-2 fw-bold">1,600 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-1"></i>Centro</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1598550476439-6847785e9e3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="img-fluid" alt="Xiaomi Mi 11">
+                        <div class="p-3">
+                            <h6>Xiaomi Mi 11 Lite</h6>
+                            <p class="text-success mb-2 fw-bold">1,200 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-1"></i>Equipetrol</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1546054451-aa264e0a4a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             class="img-fluid" alt="Google Pixel 5">
+                        <div class="p-3">
+                            <h6>Google Pixel 5</h6>
+                            <p class="text-success mb-2 fw-bold">1,900 Bs.</p>
+                            <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-1"></i>Plan 3000</p>
+                            <a href="product-details.html" class="btn btn-marketplace btn-sm w-100">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal fade" id="reportModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reportar Anuncio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Selecciona el motivo del reporte:</p>
+                    
+                    <div class="report-option" onclick="selectReportReason('price')">
+                        <input type="radio" class="form-check-input" name="reportReason" id="price" value="price">
+                        <label class="form-check-label" for="price">Precio incorrecto</label>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportReason('location')">
+                        <input type="radio" class="form-check-input" name="reportReason" id="location" value="location">
+                        <label class="form-check-label" for="location">Ubicación falsa</label>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportReason('product')">
+                        <input type="radio" class="form-check-input" name="reportReason" id="product" value="product">
+                        <label class="form-check-label" for="product">Producto no existe</label>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportReason('spam')">
+                        <input type="radio" class="form-check-input" name="reportReason" id="spam" value="spam">
+                        <label class="form-check-label" for="spam">Contenido spam</label>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportReason('other')">
+                        <input type="radio" class="form-check-input" name="reportReason" id="other" value="other">
+                        <label class="form-check-label" for="other">Otro motivo</label>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <label for="reportDetails" class="form-label">Detalles adicionales:</label>
+                        <textarea class="form-control" id="reportDetails" rows="3" placeholder="Proporciona más detalles sobre el problema..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" onclick="submitReport()">Enviar Reporte</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lightbox -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    
+    <script>
+        let isFavorite = false;
+        
+        // Cambiar imagen principal
+        function changeImage(src, element) {
+            document.getElementById('mainImage').src = src;
+            
+            // Actualizar thumbnails activos
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+        
+        // Contactar vendedor
+        function contactSeller() {
+            alert('Número de contacto: 700-123-456\nEmail: juan@example.com\nHorario de atención: 9:00 - 18:00');
+        }
+        
+        // Contactar por WhatsApp
+        function contactWhatsApp() {
+            const phone = '591700123456';
+            const message = encodeURIComponent('Hola, estoy interesado en el Samsung Galaxy S21 que vi en MarketSantaCruz');
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+        
+        // Alternar favorito
+        function toggleFavorite() {
+            isFavorite = !isFavorite;
+            const icon = document.getElementById('favoriteIcon');
+            const text = document.getElementById('favoriteText');
+            
+            if (isFavorite) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                text.textContent = 'En Favoritos';
+                alert('Producto agregado a favoritos');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                text.textContent = 'Agregar a Favoritos';
+                alert('Producto removido de favoritos');
+            }
+        }
+        
+        // Ver perfil del vendedor
+        function viewSellerProfile() {
+            alert('Cargando perfil del vendedor...');
+            // En un caso real, aquí redirigirías al perfil
+        }
+        
+        // Reportar anuncio
+        function selectReportReason(reason) {
+            document.querySelectorAll('input[name="reportReason"]').forEach(radio => {
+                if (radio.value === reason) {
+                    radio.checked = true;
+                }
+            });
+        }
+        
+        function submitReport() {
+            const reason = document.querySelector('input[name="reportReason"]:checked');
+            const details = document.getElementById('reportDetails').value;
+            
+            if (!reason) {
+                alert('Por favor selecciona un motivo');
+                return;
+            }
+            
+            // En un caso real, aquí enviarías el reporte al servidor
+            console.log('Reporte enviado:', {
+                reason: reason.value,
+                details: details,
+                productId: 1
+            });
+            
+            alert('¡Gracias por tu reporte! Revisaremos este anuncio pronto.');
+            
+            // Cerrar modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('reportModal'));
+            modal.hide();
+        }
+        
+        // Contador de tiempo restante
+        function updateCountdown() {
+            // Simulación: 12 días restantes
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 12);
+            
+            const now = new Date();
+            const diff = endDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('countdownTimer').textContent = 
+                `${days} días, ${hours} horas, ${minutes} minutos`;
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCountdown();
+            // Actualizar cada minuto
+            setInterval(updateCountdown, 60000);
+            
+            // Configurar lightbox
+            lightbox.option({
+                'resizeDuration': 200,
+                'wrapAround': true,
+                'albumLabel': "Imagen %1 de %2"
+            });
+        });
+        
+        // Incrementar contador de vistas
+        window.onload = function() {
+            // Simular incremento de vistas
+            const views = 245 + Math.floor(Math.random() * 10);
+            document.querySelector('.meta-item:nth-child(2) span').textContent = 
+                `${views} personas han visto este producto`;
+        };
+    </script>
+</body>
+</html>

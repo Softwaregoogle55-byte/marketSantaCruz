@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Marketplace Santa Cruz</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        
+        .register-container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .register-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .register-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .register-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .register-header p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        
+        .register-body {
+            padding: 30px;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .input-group-text {
+            background-color: transparent;
+            border: 2px solid #e9ecef;
+            border-right: none;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, var(--success-color), #229954);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .register-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+        }
+        
+        .register-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            border-radius: 8px;
+            border: none;
+            padding: 12px 15px;
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-home:hover {
+            color: var(--secondary-color);
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+        }
+        
+        .strength-bar {
+            height: 5px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .strength-text {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .user-type-selector {
+            margin: 20px 0;
+        }
+        
+        .user-type-card {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .user-type-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .user-type-card.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .user-type-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 15px;
+            }
+            
+            .back-home {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+                display: inline-block;
+            }
+            
+            .user-type-card {
+                margin-bottom: 15px;
+            }
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 0 auto 10px;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-circle {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .step.active .step-label {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn-prev, .btn-next {
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+    </a>
+    
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h2><i class="fas fa-store me-2"></i>MarketSantaCruz</h2>
+                <p>Crea tu cuenta y comienza a vender</p>
+            </div>
+            
+            <div class="register-body">
+                <!-- Paso a paso -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Información Personal</div>
+                    </div>
+                    <div class="step" id="step2-indicator">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Cuenta</div>
+                    </div>
+                    <div class="step" id="step3-indicator">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Confirmación</div>
+                    </div>
+                </div>
+                
+                <!-- Mensajes -->
+                <div class="alert alert-danger d-none" id="errorAlert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <span id="errorMessage"></span>
+                </div>
+                
+                <!-- Paso 1: Información Personal -->
+                <div class="step-content active" id="step1">
+                    <h4 class="mb-4">Información Personal</h4>
+                    
+                    <div class="user-type-selector mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="user-type-card" onclick="selectUserType('personal')" id="personalCard">
+                                    <div class="user-type-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h5>Personal</h5>
+                                    <p class="text-muted">Vende productos ocasionales</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="user-type-card" onclick="selectUserType('business')" id="businessCard">
+                                    <div class="user-type-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <h5>Negocio</h5>
+                                    <p class="text-muted">Vende productos regularmente</p>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="userType" name="userType" value="personal">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">Nombres</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="Juan" required>
+                            <div class="invalid-feedback" id="firstNameError"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Apellidos</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Pérez" required>
+                            <div class="invalid-feedback" id="lastNameError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Teléfono/Celular</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                            <input type="tel" class="form-control" id="phone" placeholder="700 123 456" required>
+                        </div>
+                        <div class="invalid-feedback" id="phoneError"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="businessNameField" style="display: none;">
+                        <label for="businessName" class="form-label">Nombre del Negocio</label>
+                        <input type="text" class="form-control" id="businessName" placeholder="Mi Negocio Santa Cruz">
+                        <div class="invalid-feedback" id="businessNameError"></div>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <div></div>
+                        <button type="button" class="btn btn-next btn-primary" onclick="nextStep()">
+                            Siguiente <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Paso 2: Información de Cuenta -->
+                <div class="step-content" id="step2">
+                    <h4 class="mb-4">Información de Cuenta</h4>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo Electrónico</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="invalid-feedback" id="emailError"></div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Mínimo 8 caracteres" required>
+                                <span class="input-group-text password-toggle" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="passwordStrength"></div>
+                                </div>
+                                <div class="strength-text" id="passwordStrengthText">Seguridad de la contraseña</div>
+                            </div>
+                            <div class="invalid-feedback" id="passwordError"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Repite tu contraseña" required>
+                                <span class="input-group-text password-toggle" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                            <div class="invalid-feedback" id="confirmPasswordError"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Ubicación en Santa Cruz</label>
+                        <select class="form-control" id="location" required>
+                            <option value="">Selecciona tu zona</option>
+                            <option value="centro">Centro</option>
+                            <option value="equipetrol">Equipetrol</option>
+                            <option value="barrio-norte">Barrio Norte</option>
+                            <option value="plan-3000">Plan 3000</option>
+                            <option value="la-guardia">La Guardia</option>
+                            <option value="cotoca">Cotoca</option>
+                            <option value="warnes">Warnes</option>
+                            <option value="otro">Otra zona</option>
+                        </select>
+                        <div class="invalid-feedback" id="locationError"></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Dirección (Opcional)</label>
+                        <textarea class="form-control" id="address" rows="2" placeholder="Calle, número, referencia"></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                            Acepto los <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Términos y Condiciones</a> y la <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Política de Privacidad</a>
+                        </label>
+                        <div class="invalid-feedback" id="termsError"></div>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-prev btn-outline-secondary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button type="button" class="btn btn-next btn-primary" onclick="nextStep()">
+                            Siguiente <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Paso 3: Confirmación -->
+                <div class="step-content" id="step3">
+                    <h4 class="mb-4">Confirmar Información</h4>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Resumen de tu información</h5>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <p><strong>Tipo de cuenta:</strong> <span id="summaryType">Personal</span></p>
+                                    <p><strong>Nombre:</strong> <span id="summaryName">-</span></p>
+                                    <p><strong>Teléfono:</strong> <span id="summaryPhone">-</span></p>
+                                    <p><strong>Email:</strong> <span id="summaryEmail">-</span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Ubicación:</strong> <span id="summaryLocation">-</span></p>
+                                    <p><strong>Negocio:</strong> <span id="summaryBusiness">-</span></p>
+                                    <p><strong>Dirección:</strong> <span id="summaryAddress">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Al registrarte, aceptas recibir correos sobre tus publicaciones y ofertas especiales.
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-prev btn-outline-secondary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button type="button" class="btn btn-register" onclick="submitRegistration()">
+                            <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="register-footer">
+                    <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Términos y Condiciones -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos y Condiciones</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>MarketSantaCruz - Términos de Uso</strong></p>
+                    <p>1. Al registrarte aceptas publicar productos reales y disponibles.</p>
+                    <p>2. Tienes 2 semanas de publicación gratuita por producto.</p>
+                    <p>3. Después de 2 semanas, el mantenimiento cuesta 30 Bs. por 30 días.</p>
+                    <p>4. Debes eliminar publicaciones cuando el producto ya no esté disponible.</p>
+                    <p>5. No permitimos productos ilegales o prohibidos.</p>
+                    <p>6. Eres responsable de la veracidad de la información publicada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Política de Privacidad -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Política de Privacidad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Protección de tus Datos</strong></p>
+                    <p>1. Tus datos personales solo se usarán para operar el marketplace.</p>
+                    <p>2. No compartimos tu información con terceros sin tu consentimiento.</p>
+                    <p>3. Puedes solicitar la eliminación de tus datos en cualquier momento.</p>
+                    <p>4. Usamos medidas de seguridad para proteger tu información.</p>
+                    <p>5. Solo mostramos tu teléfono y ubicación a usuarios interesados en tus productos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        // Seleccionar tipo de usuario
+        function selectUserType(type) {
+            document.getElementById('userType').value = type;
+            
+            // Actualizar estilos
+            document.getElementById('personalCard').classList.remove('selected');
+            document.getElementById('businessCard').classList.remove('selected');
+            document.getElementById(type + 'Card').classList.add('selected');
+            
+            // Mostrar/ocultar campo de nombre de negocio
+            const businessField = document.getElementById('businessNameField');
+            if (type === 'business') {
+                businessField.style.display = 'block';
+                document.getElementById('businessName').required = true;
+            } else {
+                businessField.style.display = 'none';
+                document.getElementById('businessName').required = false;
+            }
+        }
+        
+        // Mostrar/ocultar contraseña
+        function togglePassword(fieldId) {
+            const input = document.getElementById(fieldId);
+            const icon = input.parentNode.querySelector('.fa-eye, .fa-eye-slash');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Calcular fortaleza de contraseña
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            let strength = 0;
+            let text = 'Muy débil';
+            let color = '#e74c3c';
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            switch(strength) {
+                case 1:
+                    text = 'Débil';
+                    color = '#e74c3c';
+                    break;
+                case 2:
+                    text = 'Regular';
+                    color = '#f39c12';
+                    break;
+                case 3:
+                    text = 'Buena';
+                    color = '#3498db';
+                    break;
+                case 4:
+                    text = 'Excelente';
+                    color = '#27ae60';
+                    break;
+            }
+            
+            strengthBar.style.width = (strength * 25) + '%';
+            strengthBar.style.backgroundColor = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        });
+        
+        // Navegación entre pasos
+        function nextStep() {
+            if (!validateStep(currentStep)) return;
+            
+            // Actualizar resumen antes de pasar al paso 3
+            if (currentStep === 2) {
+                updateSummary();
+            }
+            
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + currentStep + '-indicator').classList.remove('active');
+            
+            currentStep++;
+            
+            document.getElementById('step' + currentStep).classList.add('active');
+            document.getElementById('step' + currentStep + '-indicator').classList.add('active');
+        }
+        
+        function prevStep() {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + currentStep + '-indicator').classList.remove('active');
+            
+            currentStep--;
+            
+            document.getElementById('step' + currentStep).classList.add('active');
+            document.getElementById('step' + currentStep + '-indicator').classList.add('active');
+        }
+        
+        // Validar paso actual
+        function validateStep(step) {
+            let isValid = true;
+            const errorAlert = document.getElementById('errorAlert');
+            errorAlert.classList.add('d-none');
+            
+            if (step === 1) {
+                // Validar información personal
+                const firstName = document.getElementById('firstName');
+                const lastName = document.getElementById('lastName');
+                const phone = document.getElementById('phone');
+                
+                if (!firstName.value.trim()) {
+                    document.getElementById('firstNameError').textContent = 'Los nombres son requeridos';
+                    firstName.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    firstName.classList.remove('is-invalid');
+                }
+                
+                if (!lastName.value.trim()) {
+                    document.getElementById('lastNameError').textContent = 'Los apellidos son requeridos';
+                    lastName.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    lastName.classList.remove('is-invalid');
+                }
+                
+                const phoneRegex = /^[0-9\s\-\(\)]{7,15}$/;
+                if (!phoneRegex.test(phone.value)) {
+                    document.getElementById('phoneError').textContent = 'Ingresa un teléfono válido';
+                    phone.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    phone.classList.remove('is-invalid');
+                }
+                
+                if (document.getElementById('userType').value === 'business') {
+                    const businessName = document.getElementById('businessName');
+                    if (!businessName.value.trim()) {
+                        document.getElementById('businessNameError').textContent = 'El nombre del negocio es requerido';
+                        businessName.classList.add('is-invalid');
+                        isValid = false;
+                    } else {
+                        businessName.classList.remove('is-invalid');
+                    }
+                }
+                
+            } else if (step === 2) {
+                // Validar información de cuenta
+                const email = document.getElementById('email');
+                const password = document.getElementById('password');
+                const confirmPassword = document.getElementById('confirmPassword');
+                const location = document.getElementById('location');
+                const terms = document.getElementById('terms');
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    document.getElementById('emailError').textContent = 'Ingresa un correo válido';
+                    email.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    email.classList.remove('is-invalid');
+                }
+                
+                if (password.value.length < 8) {
+                    document.getElementById('passwordError').textContent = 'La contraseña debe tener al menos 8 caracteres';
+                    password.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    password.classList.remove('is-invalid');
+                }
+                
+                if (password.value !== confirmPassword.value) {
+                    document.getElementById('confirmPasswordError').textContent = 'Las contraseñas no coinciden';
+                    confirmPassword.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    confirmPassword.classList.remove('is-invalid');
+                }
+                
+                if (!location.value) {
+                    document.getElementById('locationError').textContent = 'Selecciona tu ubicación';
+                    location.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    location.classList.remove('is-invalid');
+                }
+                
+                if (!terms.checked) {
+                    document.getElementById('termsError').textContent = 'Debes aceptar los términos y condiciones';
+                    isValid = false;
+                }
+            }
+            
+            if (!isValid) {
+                errorAlert.classList.remove('d-none');
+                document.getElementById('errorMessage').textContent = 'Por favor completa todos los campos requeridos correctamente';
+            }
+            
+            return isValid;
+        }
+        
+        // Actualizar resumen
+        function updateSummary() {
+            document.getElementById('summaryType').textContent = 
+                document.getElementById('userType').value === 'personal' ? 'Personal' : 'Negocio';
+            document.getElementById('summaryName').textContent = 
+                document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+            document.getElementById('summaryPhone').textContent = document.getElementById('phone').value;
+            document.getElementById('summaryEmail').textContent = document.getElementById('email').value;
+            document.getElementById('summaryLocation').textContent = 
+                document.getElementById('location').options[document.getElementById('location').selectedIndex].text;
+            document.getElementById('summaryBusiness').textContent = 
+                document.getElementById('businessName').value || 'No aplica';
+            document.getElementById('summaryAddress').textContent = 
+                document.getElementById('address').value || 'No especificada';
+        }
+        
+        // Enviar registro
+        function submitRegistration() {
+            if (!validateStep(3)) return;
+            
+            const userData = {
+                type: document.getElementById('userType').value,
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                phone: document.getElementById('phone').value,
+                businessName: document.getElementById('businessName').value,
+                email: document.getElementById('email').value,
+                location: document.getElementById('location').value,
+                address: document.getElementById('address').value,
+                terms: document.getElementById('terms').checked
+            };
+            
+            // Simular envío al servidor
+            console.log('Datos de registro:', userData);
+            
+            // Mostrar mensaje de éxito
+            const errorAlert = document.getElementById('errorAlert');
+            errorAlert.classList.remove('alert-danger', 'd-none');
+            errorAlert.classList.add('alert-success');
+            document.getElementById('errorMessage').innerHTML = 
+                '<i class="fas fa-check-circle me-2"></i>¡Registro exitoso! Redirigiendo a tu dashboard...';
+            
+            // Simular redirección
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            selectUserType('personal');
+        });
+    </script>
+</body>
+</html>
